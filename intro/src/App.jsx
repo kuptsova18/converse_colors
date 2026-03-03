@@ -11,12 +11,20 @@ function App() {
     //удалим # из начала строки
     const cleanHex = hex.replace(/^#/, '');
 
+    const hexPattern = /^[0-9A-F]{6}$/;
+    if (!hexPattern.test(cleanHex)) {
+      throw new Error('Invalid HEX format');
+    }
+
     const r = parseInt(cleanHex.substring(0, 2), 16);
     const g = parseInt(cleanHex.substring(2, 4), 16);
     const b = parseInt(cleanHex.substring(4, 6), 16);
 
     if (isNaN(r) || isNaN(g) || isNaN(b)) {
       throw new Error('invalid HEX value');
+    }
+    if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
+      throw new Error('RGB values out of range');
     }
     return { r, g, b };
   }
